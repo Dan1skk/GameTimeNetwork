@@ -20,6 +20,22 @@ android {
         targetCompatibility = JavaVersion.VERSION_11
     }
 
+    publishing {
+        singleVariant("release")
+    }
+
+}
+
+apply(plugin = "maven-publish")
+
+afterEvaluate {
+    extensions.configure<PublishingExtension>{
+        publications {
+            create<MavenPublication>("release") {
+                from(components["release"])
+            }
+        }
+    }
 }
 
 dependencies {
