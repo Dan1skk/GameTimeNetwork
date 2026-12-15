@@ -14,7 +14,10 @@ data class UserInfoDto(
     val userName: String,
 
     @SerialName("phonenumber")
-    val phoneNumber: String
+    val phoneNumber: String,
+
+    @SerialName("userpic")
+    val userpic: String? = null
 
 )
 

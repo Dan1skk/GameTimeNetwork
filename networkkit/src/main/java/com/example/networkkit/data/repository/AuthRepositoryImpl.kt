@@ -10,6 +10,14 @@ import io.github.jan.supabase.auth.providers.builtin.Email
 import io.github.jan.supabase.auth.user.UserInfo
 import io.github.jan.supabase.postgrest.from
 
+/**
+ *Реализация репозитория авторизации для работы с таблицей БД
+ *
+ *Дата создания: 11.12.2026
+ *
+ *Номер участника: 1
+ */
+
 class AuthRepositoryImpl() : AuthRepository {
     private val supabase = SupaBase.supabase
     private suspend fun userAuthId(): String {
