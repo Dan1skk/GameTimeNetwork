@@ -26,6 +26,10 @@ class AuthRepositoryImpl() : AuthRepository {
         return userId ?: throw IllegalStateException("UserId error")
     }
 
+    override suspend fun GetUserId(): String {
+        return userAuthId()
+    }
+
     override suspend fun SignInWithEmail(mail: String, pass: String) {
         try {
             supabase.auth.signInWith(Email) {

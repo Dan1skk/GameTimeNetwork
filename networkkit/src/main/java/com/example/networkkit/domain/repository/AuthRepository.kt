@@ -15,4 +15,5 @@ interface AuthRepository {
     suspend fun SignInWithEmail(mail: String, pass: String)
     suspend fun SignUpWithEmail(mail: String, pass: String, userInfoModel: UserInfoModel)
     suspend fun LogOut()
+    suspend fun GetUserId(): String
 }
