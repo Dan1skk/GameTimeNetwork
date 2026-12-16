@@ -13,4 +13,6 @@ import com.example.networkkit.domain.model.UserInfoModel
 interface ProfileRepository {
     suspend fun fetchUserData(): UserInfoModel
     suspend fun updateUserData(userInfoModel: UserInfoModel)
+    suspend fun getUserById(userId: String): UserInfoModel
+    suspend fun getAllUsers(): List<UserInfoModel>
 }

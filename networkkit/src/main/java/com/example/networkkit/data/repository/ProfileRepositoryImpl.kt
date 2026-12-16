@@ -21,6 +21,38 @@ import io.github.jan.supabase.postgrest.query.Columns
 
 class ProfileRepositoryImpl : ProfileRepository {
     private val supabase = SupaBase.supabase
+
+    override suspend fun getAllUsers(): List<UserInfoModel> {
+        try {
+            val result = supabase.from("usersdata")
+                .select()
+                .decodeList<UserInfoDto>()
+                .map { it.toDomain() }
+            Log.d("DATA", "Successfully fetch users list")
+            return result
+        } catch (e: Exception) {
+            Log.e("DATA", e.message.toString())
+            throw Exception(e.message.toString())
+        }
+    }
+
+    override suspend fun getUserById(userId: String): UserInfoModel {
+        try {
+            val result = supabase.from("usersdata")
+                .select() {
+                    filter {
+                        eq("id", userId)
+                    }
+                }
+                .decodeSingle<UserInfoDto>()
+            Log.d("DATA", "Successfully fetched user by id")
+            return result.toDomain()
+        } catch (e: Exception) {
+            Log.e("DATA", e.message.toString())
+            throw Exception(e.message.toString())
+        }
+    }
+
     private suspend fun userId(): String {
         supabase.auth.awaitInitialization()
         return supabase.auth.currentUserOrNull()?.id
